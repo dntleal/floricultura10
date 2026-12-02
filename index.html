@@ -25,7 +25,7 @@ html, body {
 body {
     font-family: Arial, sans-serif;
 
-   
+    /* Imagem de flores no fundo */
     background-image: url("im/flor.jpg.png");
 
     background-size: cover;
@@ -42,13 +42,13 @@ body {
     padding: 8px;
 }
 
-
+/* CONTAINER */
 .container {
     width: 100%;
     max-width: 320px;
 }
 
-
+/* LOGO */
 .logo {
     text-align: center;
     margin-bottom: 8px;
@@ -74,7 +74,7 @@ body {
     margin-top: 3px;
 }
 
-
+/* FORMULÁRIO */
 .formulario {
     background: lab(72.04% 21.84 -6.51 / 0.9);
     padding: 12px;
@@ -94,7 +94,7 @@ body {
     margin-bottom: 10px;
 }
 
-
+/* CAMPOS */
 form label {
     display: block;
     color: #52775c;
@@ -118,7 +118,7 @@ form input:focus {
     border-color: #66866c;
 }
 
-
+/* SENHA */
 .senha-container {
     position: relative;
 }
@@ -140,7 +140,7 @@ form input:focus {
     cursor: pointer;
 }
 
-
+/* TERMOS */
 .termos {
     display: flex !important;
     align-items: center;
@@ -155,7 +155,7 @@ form input:focus {
     accent-color: #66866c;
 }
 
-
+/* BOTÃO */
 #botao {
     width: 100%;
     height: 42px;
@@ -178,6 +178,7 @@ form input:focus {
     background: #315B3F;
 }
 
+/* ANIMAÇÕES */
 @keyframes pular {
     0%, 100% {
         transform: translateY(0);
@@ -209,7 +210,7 @@ form input:focus {
     }
 }
 
-
+/* CELULAR */
 @media (max-width: 480px) {
     body {
         padding: 8px;
@@ -222,85 +223,6 @@ form input:focus {
     .formulario {
         padding: 12px;
     }
-
-
-}
-.cadastros {
-    background: rgba(210, 235, 244, 0.90);
-    padding: 12px;
-    border-radius: 15px;
-    margin-top: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-}
-
-.cadastros h2 {
-    color: #315B3F;
-    font-size: 19px;
-    margin-bottom: 8px;
-}
-
-.total {
-    color: #52775c;
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-#total {
-    font-weight: bold;
-}
-
-.pessoa {
-    background: #fffafa;
-    padding: 10px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-    border-left: 4px solid #66866c;
-}
-
-.pessoa p {
-    color: #52775c;
-    font-size: 12px;
-    margin-bottom: 5px;
-    overflow-wrap: anywhere;
-}
-
-.pessoa p:last-child {
-    margin-bottom: 0;
-}
-
-.vazio {
-    color: #718c7b;
-    font-size: 12px;
-    text-align: center;
-    padding: 12px 0;
-}
-
-.btn-editar,
-.btn-excluir {
-    border: none;
-    padding: 7px 12px;
-    border-radius: 7px;
-    color: white;
-    font-size: 11px;
-    cursor: pointer;
-    margin-top: 8px;
-    margin-right: 5px;
-}
-
-.btn-editar {
-    background: #66866c;
-}
-
-.btn-editar:hover {
-    background: #52775c;
-}
-
-.btn-excluir {
-    background: #c45b5b;
-}
-
-.btn-excluir:hover {
-    background: #a83f3f;
 }
 
 
@@ -367,336 +289,62 @@ form input:focus {
 
             </form>
         </div>
-        <div class="cadastros">
-
-            <h2>Pessoas cadastradas</h2>
-
-            <p class="total">
-                Total de cadastros: <span id="total">0</span>
-            </p>
-
-            <div id="listaPessoas">
-                <p class="vazio">Nenhuma pessoa cadastrada ainda.</p>
-            </div>
-
-        </div>
     </div>
 
     <script>
-     // ======================================
-// MOSTRAR E OCULTAR SENHA
-// ======================================
+        // Mostrar e ocultar senha
+        function mostrarSenha(id, botao) {
 
-function mostrarSenha(id, botao) {
+            const campo = document.getElementById(id);
+            const icone = botao.querySelector("i");
 
-    const campo = document.getElementById(id);
-    const icone = botao.querySelector("i");
+            if (campo.type === "password") {
 
-    if (campo.type === "password") {
+                campo.type = "text";
+                icone.classList.replace("fa-eye", "fa-eye-slash");
 
-        campo.type = "text";
-        icone.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
 
-    } else {
+                campo.type = "password";
+                icone.classList.replace("fa-eye-slash", "fa-eye");
 
-        campo.type = "password";
-        icone.classList.replace("fa-eye-slash", "fa-eye");
-
-    }
-}
-
-
-// ======================================
-// ANIMAÇÃO DOS CAMPOS
-// ======================================
-
-const campos = document.querySelectorAll("input");
-
-campos.forEach(campo => {
-
-    campo.addEventListener("focus", function() {
-
-        campo.classList.add(
-            "animate__animated",
-            "animate__fadeIn"
-        );
-
-    });
-
-    campo.addEventListener("blur", function() {
-
-        campo.classList.remove(
-            "animate__animated",
-            "animate__fadeIn"
-        );
-
-    });
-
-});
-
-
-// ======================================
-// ELEMENTOS DO FORMULÁRIO
-// ======================================
-
-const formulario = document.getElementById("formulario");
-
-const listaPessoas = document.getElementById("listaPessoas");
-
-const total = document.getElementById("total");
-
-const botao = document.getElementById("botao");
-
-
-// ======================================
-// ARMAZENAR PESSOAS CADASTRADAS
-// ======================================
-
-let pessoas = JSON.parse(localStorage.getItem("pessoas")) || [];
-
-
-// ======================================
-// MOSTRAR PESSOAS NA TELA
-// ======================================
-
-function mostrarPessoas() {
-
-    listaPessoas.innerHTML = "";
-
-    total.textContent = pessoas.length;
-
-    if (pessoas.length === 0) {
-
-        listaPessoas.innerHTML =
-            '<p class="vazio">Nenhuma pessoa cadastrada ainda.</p>';
-
-        return;
-    }
-
-    pessoas.forEach(pessoa => {
-
-        const cadastro = document.createElement("div");
-
-        cadastro.classList.add("pessoa");
-
-
-        const nome = document.createElement("p");
-
-        nome.textContent = "Nome: " + pessoa.nome;
-
-
-        const email = document.createElement("p");
-
-        email.textContent = "E-mail: " + pessoa.email;
-
-
-        const telefone = document.createElement("p");
-
-        telefone.textContent = "Telefone: " + pessoa.telefone;
-
-
-        cadastro.append(nome, email, telefone);
-
-        listaPessoas.appendChild(cadastro);
-
-    });
-
-}
-
-
-// ======================================
-// CADASTRAR PESSOA
-// ======================================
-
-formulario.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-
-    // Pegar as senhas
-
-    const senha = document.getElementById("senha").value;
-
-    const confirmarSenha = document.getElementById("confirmarSenha").value;
-
-
-    // Verificar se as senhas são iguais
-
-    if (senha !== confirmarSenha) {
-
-        alert("As senhas não são iguais!");
-
-        return;
-    }
-
-
-    // Pegar os dados da pessoa
-
-    const pessoa = {
-
-        nome: document.getElementById("nome").value,
-
-        email: document.getElementById("email").value,
-
-        telefone: document.getElementById("telefone").value
-
-    };
-
-
-    // Adicionar pessoa à lista
-
-    pessoas.push(pessoa);
-
-
-    // Salvar no navegador
-
-    localStorage.setItem("pessoas", JSON.stringify(pessoas));
-
-
-    // Atualizar a lista
-
-    mostrarPessoas();
-
-
-    // Alterar botão
-
-    botao.textContent = "Cadastro realizado!";
-
-    botao.classList.add("cor-clicada");
-
-
-    // Mostrar mensagem
-
-    alert("Cadastro realizado com sucesso!");
-
-
-    // Limpar formulário
-
-    formulario.reset();
-
-});
-
-
-// ======================================
-// CARREGAR CADASTROS AO ABRIR A PÁGINA
-// ======================================
-
-function mostrarPessoas() {
-
-    listaPessoas.innerHTML = "";
-
-    total.textContent = pessoas.length;
-
-    if (pessoas.length === 0) {
-
-        listaPessoas.innerHTML =
-            '<p class="vazio">Nenhuma pessoa cadastrada ainda.</p>';
-
-        return;
-    }
-
-    pessoas.forEach((pessoa, index) => {
-
-        const cadastro = document.createElement("div");
-        cadastro.classList.add("pessoa");
-
-        const nome = document.createElement("p");
-        nome.textContent = "Nome: " + pessoa.nome;
-
-        const email = document.createElement("p");
-        email.textContent = "E-mail: " + pessoa.email;
-
-        const telefone = document.createElement("p");
-        telefone.textContent = "Telefone: " + pessoa.telefone;
-
-        const editar = document.createElement("button");
-        editar.textContent = "Editar";
-        editar.classList.add("btn-editar");
-        editar.dataset.index = index;
-
-        const excluir = document.createElement("button");
-        excluir.textContent = "Excluir";
-        excluir.classList.add("btn-excluir");
-        excluir.dataset.index = index;
-
-        cadastro.append(
-            nome,
-            email,
-            telefone,
-            editar,
-            excluir
-        );
-
-        listaPessoas.appendChild(cadastro);
-
-    });
-
-}
-
-
-// BOTÃO EDITAR
-
-listaPessoas.addEventListener("click", function(event) {
-
-    if (event.target.classList.contains("btn-editar")) {
-
-        const index = Number(event.target.dataset.index);
-        const pessoa = pessoas[index];
-
-        const nome = prompt("Digite o novo nome:", pessoa.nome);
-
-        if (nome === null || nome.trim() === "") return;
-
-        const email = prompt("Digite o novo e-mail:", pessoa.email);
-
-        if (email === null || email.trim() === "") return;
-
-        const telefone = prompt("Digite o novo telefone:", pessoa.telefone);
-
-        if (telefone === null || telefone.trim() === "") return;
-
-        pessoa.nome = nome.trim();
-        pessoa.email = email.trim();
-        pessoa.telefone = telefone.trim();
-
-        localStorage.setItem("pessoas", JSON.stringify(pessoas));
-
-        mostrarPessoas();
-
-        alert("Cadastro atualizado com sucesso!");
-
-    }
-
-});
-
-
-
-
-listaPessoas.addEventListener("click", function(event) {
-
-    if (event.target.classList.contains("btn-excluir")) {
-
-        const index = Number(event.target.dataset.index);
-
-        const confirmar = confirm(
-            "Tem certeza que deseja excluir este cadastro?"
-        );
-
-        if (confirmar) {
-
-            pessoas.splice(index, 1);
-
-            localStorage.setItem("pessoas", JSON.stringify(pessoas));
-
-            mostrarPessoas();
-
-            alert("Cadastro excluído com sucesso!");
-
+            }
         }
 
-    }
+        // Animação dos campos
+        const campos = document.querySelectorAll("input");
 
-});
+        campos.forEach(campo => {
+
+            campo.addEventListener("focus", function() {
+                campo.classList.add("animate__animated", "animate__fadeIn");
+            });
+
+            campo.addEventListener("blur", function() {
+                campo.classList.remove("animate__animated", "animate__fadeIn");
+            });
+
+        });
+
+        // Cadastro
+        document.getElementById("formulario").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const senha = document.getElementById("senha").value;
+            const confirmarSenha = document.getElementById("confirmarSenha").value;
+
+            const botao = document.getElementById("botao");
+
+            if (senha !== confirmarSenha) {
+                alert("As senhas não são iguais!");
+                return;
+            }
+
+            botao.textContent = "Cadastro realizado!";
+            botao.classList.add("cor-clicada");
+
+        });
     </script>
 
 </body>
